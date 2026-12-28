@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 💜</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ color:#59446f;
+ background:linear-gradient(135deg,#eee5ff,#fff,#e5d7ff);
+ text-align:center;
+ overflow-x:hidden;
+}
+.screen{
+ display:none;min-height:100vh;
+ padding:65px 20px 35px;
+ flex-direction:column;align-items:center;
+ justify-content:center;
+ animation:fade .7s ease;
+}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:12px 0;color:#8060a8}
+h2{font-size:1.8rem;color:#8060a8}
+p{font-size:1.08rem;line-height:1.7;max-width:550px}
+button{
+ border:1px solid #d7c2f4;
+ background:#fff;color:#765697;
+ padding:14px 25px;border-radius:30px;
+ font-size:1rem;margin:10px;
+ box-shadow:0 5px 18px #bca5d866;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+input{
+ padding:14px;border:1px solid #cbb6e8;
+ border-radius:25px;text-align:center;
+ font-size:18px;width:220px;margin:15px;
+}
+.card{
+ background:#ffffffc9;border:1px solid #e1d2f5;
+ border-radius:22px;padding:22px;margin:10px;
+ width:min(90%,360px);
+ box-shadow:0 8px 25px #bda8d544;
+}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;max-width:850px}
+.sparkle{font-size:30px;margin:12px}
+.curtain{
+ position:fixed;top:0;bottom:0;width:50%;
+ background:linear-gradient(90deg,#9473b6,#cbb6e8);
+ z-index:5;transition:transform 2s ease;
+}
+#leftCurtain{left:0}
+#rightCurtain{right:0}
+.curtain.open.left{transform:translateX(-100%)}
+.curtain.open.right{transform:translateX(100%)}
+#photo{
+ width:min(85vw,420px);height:330px;
+ object-fit:cover;border-radius:20px;
+ border:7px solid white;
+ box-shadow:0 8px 25px #8c6bac55;
+ background:#eee5ff;
+}
+#photoHint{font-size:.9rem;color:#8060a8}
+#modal{
+ display:none;position:fixed;inset:0;
+ background:#251936dd;z-index:10;
+ align-items:center;justify-content:center;padding:20px;
+}
+#modal img{max-width:95%;max-height:85vh;border:7px solid white;border-radius:15px}
+footer{font-size:12px;margin-top:25px;color:#947eaa}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="welcome">
+ <div class="sparkle">✨ 🦋 ✨</div>
+ <h1>A Little Surprise</h1>
+ <p>Someone special has a little surprise waiting for you...</p>
+ <button onclick="start()">Open Your Surprise 💜</button>
+</div>
+
+<div class="screen" id="password">
+ <div class="sparkle">🔐</div>
+ <h1>Secret Entry</h1>
+ <p>Enter the special code to unlock your surprise.</p>
+ <input id="pass" type="password" placeholder="Enter password">
+ <button onclick="checkPass()">Unlock 💜</button>
+ <p id="error"></p>
+</div>
+
+<div class="screen" id="curtains">
+ <h1>Something Magical Awaits...</h1>
+ <button onclick="openCurtains()">Open Curtains ✨</button>
+</div>
+
+<div id="leftCurtain" class="curtain"></div>
+<div id="rightCurtain" class="curtain"></div>
+
+<div class="screen" id="date">
+ <div class="sparkle">🌙 ✨ 🌷</div>
+ <h1>Life Better Since 20 January 2007.</h1>
+ <h2>But in actual 1 August 2022.</h2>
+ <button onclick="show('reasons')">Click Here 💜</button>
+</div>
+
+<div class="screen" id="reasons">
+ <div class="sparkle">💌</div>
+ <h1>Reasons Why I Love You</h1>
+ <p>Four little reasons, all from the heart.</p>
+ <div class="cards" id="reasonCards"></div>
+ <button onclick="show('moreReasons')">Click Here ✨</button>
+</div>
+
+<div class="screen" id="moreReasons">
+ <div class="sparkle">💜</div>
+ <h1>I Get Reasons Why I Love You</h1>
+ <p>And here are four more little things...</p>
+ <div class="cards" id="moreCards"></div>
+ <button onclick="show('moments')">Click Here ✨</button>
+</div>
+
+<div class="screen" id="moments">
+ <div class="sparkle">📖</div>
+ <h1>Bestest Moments With You</h1>
+ <p>Some memories deserve their own little space.</p>
+ <div class="cards" id="momentCards"></div>
+ <button onclick="show('photos')">See Our Pictures 💜</button>
+</div>
+
+<div class="screen" id="photos">
+ <div class="sparkle">📸</div>
+ <h1>Our Little Memories</h1>
+ <p>Every picture holds a special memory.</p>
+ <img id="photo" src="photo1.jpg" alt="Our memory" onclick="zoomPhoto()">
+ <p id="photoHint">Photo 1 of 4</p>
+ <button onclick="nextPhoto()">Next →</button>
+</div>
+
+<div class="screen" id="birthday">
+ <div class="sparkle">🎂 🎀</div>
+ <h1>Birthday Gift For You</h1>
+ <div class="card">
+  <h2>A Message For You 💌</h2>
+  <p id="birthdayMessage">Your special birthday message will appear here. 💜</p>
+ </div>
+ <button onclick="show('final')">One Last Surprise ✨</button>
+</div>
+
+<div class="screen" id="final">
+ <div class="sparkle">🎂 🦋 ✨</div>
+ <h1>Happiest Birthday To You!</h1>
+ <h2>May your day be as special as you are. 💜</h2>
+ <p>Sending you endless happiness, smiles and beautiful memories!</p>
+ <div class="sparkle">🌷 💜 🌷</div>
+</div>
+
+<div id="modal" onclick="this.style.display='none'">
+ <img id="bigPhoto" src="" alt="Enlarged memory">
+</div>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function start(){
+ document.getElementById('music').play().catch(()=>{});
+ show('password');
+}
+function checkPass(){
+ if(document.getElementById('pass').value==='2021'){
+  show('curtains');
+ }else{
+  document.getElementById('error').textContent='Oops! Try again 💜';
+ }
+}
+function openCurtains(){
+ document.getElementById('leftCurtain').classList.add('open','left');
+ document.getElementById('rightCurtain').classList.add('open','right');
+ setTimeout(()=>show('date'),1700);
+}
+function makeCards(id,label){
+ const box=document.getElementById(id);
+ for(let i=1;i<=4;i++){
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML='<h2>'+label+' '+i+'</h2><p>💜 Your special words will go here.</p>';
+  box.appendChild(card);
+ }
+}
+makeCards('reasonCards','Option');
+makeCards('moreCards','Option');
+makeCards('momentCards','Memory');
+
+let currentPhoto=1;
+function nextPhoto(){
+ if(currentPhoto<4){
+  currentPhoto++;
+  document.getElementById('photo').src='photo'+currentPhoto+'.jpg';
+  document.getElementById('photoHint').textContent='Photo '+currentPhoto+' of 4';
+ }else{
+  show('birthday');
+ }
+}
+function zoomPhoto(){
+ document.getElementById('bigPhoto').src=document.getElementById('photo').src;
+ document.getElementById('modal').style.display='flex';
+}
+</script>
+</body>
+</html>
