@@ -151,6 +151,10 @@ margin:15px auto;
 </div>
   
 
+<audio id="jaaduiAudio" preload="none">
+  <source src="Jaadui%20%5B%20Lyrics%20%5DTu%20Jhoothi%20Main%20Makkaar%20Ranbir%2C%20Shraddha%20Pritam%20Jubin%20Nautiyal%20Amitabh%20B.mp3" type="audio/mpeg">
+</audio>
+  
 
   <button onclick="show('ready')">Open 💜</button>
  </div>
@@ -379,28 +383,29 @@ function cutCake(){
 }
 </script>
 
+
 <script>
-let musicPlaying = false;
+const audio = document.getElementById("jaaduiAudio");
+const button = document.getElementById("musicButton");
 
 function toggleMusic() {
-  const player = document.getElementById("jaaduiPlayer");
-  const button = document.getElementById("musicButton");
-
-  if (!musicPlaying) {
-    player.contentWindow.postMessage(
-      JSON.stringify({event:"command",func:"playVideo",args:[]}), "*"
-    );
-    button.innerHTML = "⏸ Pause Jaadui";
-    musicPlaying = true;
+  if (audio.paused) {
+    audio.play().then(() => {
+      button.innerHTML = "⏸ PAUSE MUSIC";
+    }).catch(() => {
+      alert("Music could not be played. Please check the audio file.");
+    });
   } else {
-    player.contentWindow.postMessage(
-      JSON.stringify({event:"command",func:"pauseVideo",args:[]}), "*"
-    );
-    button.innerHTML = "▶ Play Jaadui";
-    musicPlaying = false;
+    audio.pause();
+    button.innerHTML = "▶ PLAY MUSIC";
   }
+}
 
+audio.addEventListener("ended", () => {
+  button.innerHTML = "▶ PLAY MUSIC";
+});
 </script>
+
 
 </body>  
 </html>
