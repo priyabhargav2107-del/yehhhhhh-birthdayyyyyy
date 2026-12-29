@@ -195,16 +195,28 @@ Ummmmmmaaahhhhhhhhhhhhhhhhhhhhh💋💋💋💋💋💋💋💋💋💋💋💋�
 <section id="final" class="screen">
  <div class="card">
   <h1>HAPPYYYY BIRTHDAY My LOVE! 🎉💜</h1>
-  <p>May your day be as beautiful and special as you are!</p>
+  <p> aapka din subh rhee </p>
   <p>✨🌷🎂💗</p>
  </div>
 </section>
 
 <script>
+
 function show(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+  const target = document.getElementById(id);
+
+  if(!target){
+    alert("Screen not found: " + id);
+    return;
+  }
+
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+
+  target.classList.add('active');
 }
+
 
 function checkPass(){
  if(document.getElementById('pass').value==='2021'){
