@@ -133,27 +133,21 @@ margin:15px auto;
   <p>Something special is waiting for you...</p>
 
   
-
 <div id="musicBox">
-  <div class="music-card">
-    <p class="music-heading">A Little Musical Surprise ♡</p>
+  <p>🎵 A little surprise for you 💜</p>
 
-    <div class="music-art">♫</div>
+  <iframe
+    id="jaaduiPlayer"
+    src="https://www.youtube.com/embed/pQBDi1m-EMQ?enablejsapi=1&playsinline=1&rel=0"
+    title="Jaadui"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+  </iframe>
 
-    <h2>Jaadui ♡</h2>
-
-    <button id="musicButton" onclick="toggleMusic()">
-      ▶ PLAY MUSIC
-    </button>
-
-    <p class="music-footer">Let the music play ♫</p>
-  </div>
+  <button id="musicButton" onclick="toggleMusic()">
+    ▶ Play Jaadui
+  </button>
 </div>
-  
-
-<audio id="jaaduiAudio" preload="none">
-  <source src="Jaadui%20%5B%20Lyrics%20%5DTu%20Jhoothi%20Main%20Makkaar%20Ranbir%2C%20Shraddha%20Pritam%20Jubin%20Nautiyal%20Amitabh%20B.mp3" type="audio/mpeg">
-</audio>
   
 
   <button onclick="show('ready')">Open 💜</button>
@@ -381,29 +375,30 @@ function cutCake(){
 
 
 }
-</script>
-
-
 <script>
-const audio = document.getElementById("jaaduiAudio");
-const button = document.getElementById("musicButton");
+let musicPlaying = false;
 
 function toggleMusic() {
-  if (audio.paused) {
-    audio.play().then(() => {
-      button.innerHTML = "⏸ PAUSE MUSIC";
-    }).catch(() => {
-      alert("Music could not be played. Please check the audio file.");
-    });
-  } else {
-    audio.pause();
-    button.innerHTML = "▶ PLAY MUSIC";
-  }
-}
+  const player = document.getElementById("jaaduiPlayer");
+  const button = document.getElementById("musicButton");
 
-audio.addEventListener("ended", () => {
-  button.innerHTML = "▶ PLAY MUSIC";
-});
+  const command = musicPlaying ? "pauseVideo" : "playVideo";
+
+  player.contentWindow.postMessage(
+    JSON.stringify({
+      event: "command",
+      func: command,
+      args: []
+    }),
+    "*"
+  );
+
+  musicPlaying = !musicPlaying;
+
+  button.textContent = musicPlaying
+    ? "⏸ Pause Jaadui"
+    : "▶ Play Jaadui";
+
 </script>
 
 
