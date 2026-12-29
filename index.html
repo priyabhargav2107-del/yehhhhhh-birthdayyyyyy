@@ -61,15 +61,23 @@ textarea{min-height:100px}
   <h1>✨ A Little Surprise ✨</h1>
   <p>Something special is waiting for you...</p>
 
-  <div id="musicBox">
-   <p>🎵 play music by tapping here👇🏻 Jaadui</p>
-   <iframe
-    src="https://www.youtube.com/embed/pQBDi1m-EMQ?playsinline=1&rel=0"
+  
+<div id="musicBox">
+  <p>🎵 A little surprise for you 💜</p>
+
+  <button id="musicButton" onclick="toggleMusic()">
+    ▶ Play Jaadui
+  </button>
+
+  <iframe
+    id="jaaduiPlayer"
+    src="https://www.youtube.com/embed/pQBDi1m-EMQ?enablejsapi=1&playsinline=1&rel=0"
     title="Jaadui"
     allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen>
-   </iframe>
-  </div>
+    style="width:200px;height:113px;border:0;"
+  ></iframe>
+</div>
+
 
   <button onclick="show('ready')">Open 💜</button>
  </div>
@@ -195,7 +203,7 @@ Ummmmmmaaahhhhhhhhhhhhhhhhhhhhh💋💋💋💋💋💋💋💋💋💋💋💋�
 <section id="final" class="screen">
  <div class="card">
   <h1>HAPPYYYY BIRTHDAY My LOVE! 🎉💜</h1>
-  <p> aapka din subh rhee </p>
+  <p> i loveeeeeeeeeee youuuuuuuuuuuuuuuu the mosttt </p>
   <p>✨🌷🎂💗</p>
  </div>
 </section>
@@ -263,7 +271,7 @@ function revealReason(i){
 const moments=[
  'Moment 1 — brightlands ka vo last day mera favourite hh jb tu last time mere saath us jgh thi jahan mili thi🎀',
  'Moment 2 — swimming pool gye the phli baar khi ghumne vo din mera bestest tha tere saath🫵🏻',
- 'Moment 3 — apni phli raakhi yaad h? vo meri forever favorite hh jb dost de tu bhn hogyi meri🫴🏻',
+ 'Moment 3 — apni phli raakhi yaad h? vo meri forever favorite hh jb dost se tu bhn hogyi meri🫴🏻',
  'Moment 4 — tere saath hona hi bestest hh sbb kuch accha lgta h tere saath ❤️'
 ];
 let md=[],mc=0;
@@ -293,5 +301,33 @@ function cutCake(){
  setTimeout(()=>show('final'),1200);
 }
 </script>
-</body>
+
+
+}
+</script>
+
+<script>
+let musicPlaying = false;
+
+function toggleMusic() {
+  const player = document.getElementById("jaaduiPlayer");
+  const button = document.getElementById("musicButton");
+
+  if (!musicPlaying) {
+    player.contentWindow.postMessage(
+      JSON.stringify({event:"command",func:"playVideo",args:[]}), "*"
+    );
+    button.innerHTML = "⏸ Pause Jaadui";
+    musicPlaying = true;
+  } else {
+    player.contentWindow.postMessage(
+      JSON.stringify({event:"command",func:"pauseVideo",args:[]}), "*"
+    );
+    button.innerHTML = "▶ Play Jaadui";
+    musicPlaying = false;
+  }
+}
+</script>
+
+</body>  
 </html>
