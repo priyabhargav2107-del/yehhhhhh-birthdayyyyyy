@@ -1,219 +1,246 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise For You 💜</title>
+<title>A Little Birthday Surprise 💜</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;
- color:#59446f;
- background:linear-gradient(135deg,#eee5ff,#fff,#e5d7ff);
- text-align:center;
- overflow-x:hidden;
+ margin:0;text-align:center;font-family:Georgia,serif;
+ color:#563b70;
+ background:linear-gradient(135deg,#f7eaff,#fff8fc,#e9dcff);
 }
 .screen{
- display:none;min-height:100vh;
- padding:65px 20px 35px;
- flex-direction:column;align-items:center;
- justify-content:center;
- animation:fade .7s ease;
+ display:none;min-height:100vh;padding:45px 16px 230px;
+ align-items:center;justify-content:center;flex-direction:column;
 }
 .screen.active{display:flex}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:clamp(2rem,8vw,3.2rem);margin:12px 0;color:#8060a8}
-h2{font-size:1.8rem;color:#8060a8}
-p{font-size:1.08rem;line-height:1.7;max-width:550px}
-button{
- border:1px solid #d7c2f4;
- background:#fff;color:#765697;
- padding:14px 25px;border-radius:30px;
- font-size:1rem;margin:10px;
- box-shadow:0 5px 18px #bca5d866;
- cursor:pointer;
-}
-button:active{transform:scale(.97)}
-input{
- padding:14px;border:1px solid #cbb6e8;
- border-radius:25px;text-align:center;
- font-size:18px;width:220px;margin:15px;
-}
+h1{font-size:clamp(27px,7vw,40px)}
+p{font-size:18px;line-height:1.7}
 .card{
- background:#ffffffc9;border:1px solid #e1d2f5;
- border-radius:22px;padding:22px;margin:10px;
- width:min(90%,360px);
- box-shadow:0 8px 25px #bda8d544;
+ background:#ffffffd9;padding:25px;border-radius:25px;
+ width:min(430px,95%);box-shadow:0 8px 25px #987bb522;
 }
-.cards{display:flex;flex-wrap:wrap;justify-content:center;max-width:850px}
-.sparkle{font-size:30px;margin:12px}
-.curtain{
- position:fixed;top:0;bottom:0;width:50%;
- background:linear-gradient(90deg,#9473b6,#cbb6e8);
- z-index:5;transition:transform 2s ease;
+button{
+ border:0;border-radius:30px;padding:13px 23px;margin:9px;
+ background:white;color:#704b91;font-size:16px;
+ box-shadow:0 4px 15px #8d69a633;
 }
-#leftCurtain{left:0}
-#rightCurtain{right:0}
-.curtain.open.left{transform:translateX(-100%)}
-.curtain.open.right{transform:translateX(100%)}
-#photo{
- width:min(85vw,420px);height:330px;
- object-fit:cover;border-radius:20px;
- border:7px solid white;
- box-shadow:0 8px 25px #8c6bac55;
- background:#eee5ff;
+input{
+ padding:13px;border:1px solid #c9a9df;border-radius:20px;
+ font-size:17px;text-align:center;width:85%;margin:12px;
 }
-#photoHint{font-size:.9rem;color:#8060a8}
-#modal{
- display:none;position:fixed;inset:0;
- background:#251936dd;z-index:10;
- align-items:center;justify-content:center;padding:20px;
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;width:min(350px,95%);margin:20px auto;
 }
-#modal img{max-width:95%;max-height:85vh;border:7px solid white;border-radius:15px}
-footer{font-size:12px;margin-top:25px;color:#947eaa}
+.gift{background:white;padding:22px 8px;border-radius:22px}
+.balloon{font-size:50px}
+.heart{font-size:45px}
+.reveal{
+ min-height:65px;background:#ffffffa8;border-radius:15px;
+ padding:12px;max-width:350px;line-height:1.6;
+}
+#musicBox{
+ display:none;position:fixed;bottom:5px;left:50%;
+ transform:translateX(-50%);z-index:99;
+ width:min(340px,96vw);background:white;
+ padding:5px;border-radius:15px;
+ box-shadow:0 3px 18px #5b3c7740;
+}
+#musicBox iframe{width:100%;height:190px;border:0;border-radius:12px}
+#musicBox a{display:block;padding:5px;color:#704b91;font-size:13px}
+.cake{font-size:100px}
 </style>
 </head>
 <body>
 
-<div class="screen active" id="welcome">
- <div class="sparkle">✨ 🦋 ✨</div>
- <h1>A Little Surprise</h1>
- <p>Someone special has a little surprise waiting for you...</p>
- <button onclick="start()">Open Your Surprise 💜</button>
-</div>
-
-<div class="screen" id="password">
- <div class="sparkle">🔐</div>
- <h1>Secret Entry</h1>
- <p>Enter the special code to unlock your surprise.</p>
- <input id="pass" type="password" placeholder="Enter password">
- <button onclick="checkPass()">Unlock 💜</button>
- <p id="error"></p>
-</div>
-
-<div class="screen" id="curtains">
- <h1>Something Magical Awaits...</h1>
- <button onclick="openCurtains()">Open Curtains ✨</button>
-</div>
-
-<div id="leftCurtain" class="curtain"></div>
-<div id="rightCurtain" class="curtain"></div>
-
-<div class="screen" id="date">
- <div class="sparkle">🌙 ✨ 🌷</div>
- <h1>Life Better Since 20 January 2007.</h1>
- <h2>But in actual 1 August 2022.</h2>
- <button onclick="show('reasons')">Click Here 💜</button>
-</div>
-
-<div class="screen" id="reasons">
- <div class="sparkle">💌</div>
- <h1>Reasons Why I Love You</h1>
- <p>Four little reasons, all from the heart.</p>
- <div class="cards" id="reasonCards"></div>
- <button onclick="show('moreReasons')">Click Here ✨</button>
-</div>
-
-<div class="screen" id="moreReasons">
- <div class="sparkle">💜</div>
- <h1>I Get Reasons Why I Love You</h1>
- <p>And here are four more little things...</p>
- <div class="cards" id="moreCards"></div>
- <button onclick="show('moments')">Click Here ✨</button>
-</div>
-
-<div class="screen" id="moments">
- <div class="sparkle">📖</div>
- <h1>Bestest Moments With You</h1>
- <p>Some memories deserve their own little space.</p>
- <div class="cards" id="momentCards"></div>
- <button onclick="show('photos')">See Our Pictures 💜</button>
-</div>
-
-<div class="screen" id="photos">
- <div class="sparkle">📸</div>
- <h1>Our Little Memories</h1>
- <p>Every picture holds a special memory.</p>
- <img id="photo" src="photo1.jpg" alt="Our memory" onclick="zoomPhoto()">
- <p id="photoHint">Photo 1 of 4</p>
- <button onclick="nextPhoto()">Next →</button>
-</div>
-
-<div class="screen" id="birthday">
- <div class="sparkle">🎂 🎀</div>
- <h1>Birthday Gift For You</h1>
+<section id="welcome" class="screen active">
  <div class="card">
-  <h2>A Message For You 💌</h2>
-  <p id="birthdayMessage">Your special birthday message will appear here. 💜</p>
+  <h1>✨ A Little Surprise ✨</h1>
+  <p>Something special is waiting for you...</p>
+  <button onclick="show('ready')">Open 💜</button>
  </div>
- <button onclick="show('final')">One Last Surprise ✨</button>
-</div>
+</section>
 
-<div class="screen" id="final">
- <div class="sparkle">🎂 🦋 ✨</div>
- <h1>Happiest Birthday To You!</h1>
- <h2>May your day be as special as you are. 💜</h2>
- <p>Sending you endless happiness, smiles and beautiful memories!</p>
- <div class="sparkle">🌷 💜 🌷</div>
-</div>
+<section id="ready" class="screen">
+ <div class="card">
+  <h1>Ready For Your Surprise? 🌷</h1>
+  <button onclick="show('password')">Yes, I'm Ready!</button>
+ </div>
+</section>
 
-<div id="modal" onclick="this.style.display='none'">
- <img id="bigPhoto" src="" alt="Enlarged memory">
-</div>
+<section id="password" class="screen">
+ <div class="card">
+  <h1>A Secret For You 🔐</h1>
+  <p>Enter the password to unlock your surprise.</p>
+  <input id="pass" type="password" placeholder="Enter password">
+  <button onclick="checkPass()">Unlock 💜</button>
+  <p id="error"></p>
+ </div>
+</section>
 
-<audio id="music" loop>
- <source src="music.mp3" type="audio/mpeg">
-</audio>
+<section id="date" class="screen">
+ <div class="card">
+  <h1>🌸 A Special Date 🌸</h1>
+  <p>• The World Is Better Since 20 January 2007</p>
+  <p>• But In Actual 1 August 2022</p>
+  <button onclick="show('gifts')">Click Here ✨</button>
+ </div>
+</section>
+
+<section id="gifts" class="screen">
+ <h1>Three Little Gifts 🎁</h1>
+ <p>Choose your surprise!</p>
+ <div class="grid">
+  <button class="gift" onclick="openGift1()">🎈<br>Gift 1</button>
+  <button class="gift" onclick="openGift2()">💗<br>Gift 2</button>
+  <button class="gift" style="grid-column:1/3" onclick="show('message')">💌<br>Gift 3</button>
+ </div>
+</section>
+
+<section id="gift1" class="screen">
+ <h1>Reasons Why I Love You 💜</h1>
+ <p>Tap each balloon!</p>
+ <div class="grid">
+  <button class="gift balloon" id="b0" onclick="revealReason(0)">🎈</button>
+  <button class="gift balloon" id="b1" onclick="revealReason(1)">🎈</button>
+  <button class="gift balloon" id="b2" onclick="revealReason(2)">🎈</button>
+  <button class="gift balloon" id="b3" onclick="revealReason(3)">🎈</button>
+ </div>
+ <p id="reasonText" class="reveal">Your reasons will appear here 💕</p>
+ <button onclick="show('gifts')">Back to Gifts</button>
+</section>
+
+<section id="gift2" class="screen">
+ <h1>Bestest Moments With You 💗</h1>
+ <p>Tap each heart!</p>
+ <div class="grid">
+  <button class="gift heart" id="h0" onclick="revealMoment(0)">💗</button>
+  <button class="gift heart" id="h1" onclick="revealMoment(1)">💜</button>
+  <button class="gift heart" id="h2" onclick="revealMoment(2)">💖</button>
+  <button class="gift heart" id="h3" onclick="revealMoment(3)">💕</button>
+ </div>
+ <p id="momentText" class="reveal">Your memories will appear here ✨</p>
+ <button onclick="show('gifts')">Back to Gifts</button>
+</section>
+
+<section id="message" class="screen">
+ <div class="card">
+  <h1>A Special Message 💌</h1>
+  <p id="specialMessage">Your special paragraphs will go here. Replace this with your own message later.</p>
+  <button onclick="show('cake')">Continue 🎂</button>
+ </div>
+</section>
+
+<section id="cake" class="screen">
+ <div class="card">
+  <h1>Your Birthday Cake 🎂</h1>
+  <div class="cake" id="cakeEmoji">🎂</div>
+  <p>Make a wish and cut your cake!</p>
+  <button onclick="cutCake()">CUT HERE ✨</button>
+ </div>
+</section>
+
+<section id="final" class="screen">
+ <div class="card">
+  <h1>HAPPYYYY BIRTHDAY LOVE! 🎉💜</h1>
+  <p>May your day be as beautiful and special as you are!</p>
+  <p>✨🌷🎂💗</p>
+ </div>
+</section>
+
+<div id="musicBox">
+ <iframe id="musicFrame"
+  title="Jaadui - Tu Jhoothi Main Makkaar"
+  allow="autoplay; encrypted-media; picture-in-picture"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen>
+ </iframe>
+ <a href="https://youtu.be/pQBDi1m-EMQ" target="_blank" rel="noopener">
+  Open Jaadui on YouTube if the player does not load
+ </a>
+</div>
 
 <script>
 function show(id){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
 }
-function start(){
- document.getElementById('music').play().catch(()=>{});
- show('password');
-}
+
 function checkPass(){
  if(document.getElementById('pass').value==='2021'){
-  show('curtains');
+  document.getElementById('error').textContent='';
+  document.getElementById('musicBox').style.display='block';
+  if(!document.getElementById('musicFrame').src){
+   document.getElementById('musicFrame').src=
+   'https://www.youtube.com/embed/pQBDi1m-EMQ?playsinline=1&rel=0';
+  }
+  show('date');
  }else{
-  document.getElementById('error').textContent='Oops! Try again 💜';
+  document.getElementById('error').textContent='Wrong password. Try again 💜';
  }
 }
-function openCurtains(){
- document.getElementById('leftCurtain').classList.add('open','left');
- document.getElementById('rightCurtain').classList.add('open','right');
- setTimeout(()=>show('date'),1700);
-}
-function makeCards(id,label){
- const box=document.getElementById(id);
- for(let i=1;i<=4;i++){
-  const card=document.createElement('div');
-  card.className='card';
-  card.innerHTML='<h2>'+label+' '+i+'</h2><p>💜 Your special words will go here.</p>';
-  box.appendChild(card);
- }
-}
-makeCards('reasonCards','Option');
-makeCards('moreCards','Option');
-makeCards('momentCards','Memory');
+document.getElementById('pass').addEventListener('keydown',e=>{
+ if(e.key==='Enter')checkPass();
+});
 
-let currentPhoto=1;
-function nextPhoto(){
- if(currentPhoto<4){
-  currentPhoto++;
-  document.getElementById('photo').src='photo'+currentPhoto+'.jpg';
-  document.getElementById('photoHint').textContent='Photo '+currentPhoto+' of 4';
- }else{
-  show('birthday');
+const reasons=[
+ 'Reason 1 — Write your reason here 💗',
+ 'Reason 2 — Write your reason here 💗',
+ 'Reason 3 — Write your reason here 💗',
+ 'Reason 4 — Write your reason here 💗'
+];
+let rd=[],rc=0;
+
+function openGift1(){
+ rd=[false,false,false,false];rc=0;
+ document.getElementById('reasonText').textContent='Your reasons will appear here 💕';
+ for(let i=0;i<4;i++){
+  document.getElementById('b'+i).textContent='🎈';
+  document.getElementById('b'+i).disabled=false;
  }
+ show('gift1');
 }
-function zoomPhoto(){
- document.getElementById('bigPhoto').src=document.getElementById('photo').src;
- document.getElementById('modal').style.display='flex';
+function revealReason(i){
+ if(rd[i])return;
+ rd[i]=true;rc++;
+ document.getElementById('b'+i).textContent='✨';
+ document.getElementById('b'+i).disabled=true;
+ document.getElementById('reasonText').textContent=reasons[i];
+ if(rc===4)setTimeout(()=>show('gifts'),2500);
+}
+
+const moments=[
+ 'Moment 1 — Write your memory here 💗',
+ 'Moment 2 — Write your memory here 💗',
+ 'Moment 3 — Write your memory here 💗',
+ 'Moment 4 — Write your memory here 💗'
+];
+let md=[],mc=0;
+function openGift2(){
+ md=[false,false,false,false];mc=0;
+ document.getElementById('momentText').textContent='Your memories will appear here ✨';
+ const hearts=['💗','💜','💖','💕'];
+ for(let i=0;i<4;i++){
+  document.getElementById('h'+i).textContent=hearts[i];
+  document.getElementById('h'+i).disabled=false;
+ }
+ show('gift2');
+}
+function revealMoment(i){
+ if(md[i])return;
+ md[i]=true;mc++;
+ document.getElementById('h'+i).textContent='✨';
+ document.getElementById('h'+i).disabled=true;
+ document.getElementById('momentText').textContent=moments[i];
+ if(mc===4)setTimeout(()=>show('gifts'),2500);
+}
+function cutCake(){
+ document.getElementById('cakeEmoji').textContent='🍰';
+ setTimeout(()=>show('final'),1200);
 }
 </script>
 </body>
