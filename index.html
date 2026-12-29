@@ -67,6 +67,61 @@ cursor:pointer;
 margin:15px auto;
 }
 .cake{font-size:100px}
+ 
+#musicBox {
+  width: min(340px, 95%);
+  margin: 20px auto;
+}
+
+.music-card {
+  background: #fbf9fd;
+  border: 1px solid #e6dced;
+  border-radius: 20px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: 0 4px 18px #8d75a51c;
+}
+
+.music-heading {
+  color: #806b94;
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+.music-art {
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  border-radius: 50%;
+  background: #eee6f5;
+  color: #9679ad;
+  font-size: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-card h2 {
+  color: #806b94;
+  margin: 18px 0;
+}
+
+#musicButton {
+  background: #a88dbd;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 28px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.music-footer {
+  color: #9b8ba8;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
 </style>
 </head>
 <body>
@@ -78,21 +133,23 @@ margin:15px auto;
   <p>Something special is waiting for you...</p>
 
   
+
 <div id="musicBox">
-  <p>🎵 A little surprise for you 💜</p>
+  <div class="music-card">
+    <p class="music-heading">A Little Musical Surprise ♡</p>
 
-  <button id="musicButton" onclick="toggleMusic()">
-    ▶ Play Jaadui
-  </button>
+    <div class="music-art">♫</div>
 
-  <iframe
-    id="jaaduiPlayer"
-    src="https://www.youtube.com/embed/pQBDi1m-EMQ?enablejsapi=1&playsinline=1&rel=0"
-    title="Jaadui"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    style="width:200px;height:113px;border:0;"
-  ></iframe>
+    <h2>Jaadui ♡</h2>
+
+    <button id="musicButton" onclick="toggleMusic()">
+      ▶ PLAY MUSIC
+    </button>
+
+    <p class="music-footer">Let the music play ♫</p>
+  </div>
 </div>
+  
 
 
   <button onclick="show('ready')">Open 💜</button>
